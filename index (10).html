@@ -1653,7 +1653,7 @@ function renderSite(root,posts,A,staff,cfg){staff=staff||[];cfg=cfg||{};
  function draw(){
   const R=route(),art=R.art,st=R.st,sec=R.sec,all=posts.filter(p=>adm()||!p.draft).sort((a,b)=>b.t-a.t),br=all.filter(p=>p.br&&!p.draft).slice(0,4),ql=q.trim().toLowerCase();
   let list=sec==='Home'?all:all.filter(p=>p.sec===sec);if(ql)list=all.filter(p=>(p.title+' '+p.deck+' '+p.body+' '+p.author).toLowerCase().indexOf(ql)>-1);
-  const FLAG='Images.png';
+  const FLAG='images.png';
  let h='<a class="skip" href="#main">Skip to content</a><div class="stripe"></div><div class="motto-bar">Patria o Provincia · De Viñales al Consejo · ¡Viva Pinar del Río!</div><header class="top"><a class="brand" href="#"><img src="'+FLAG+'" alt="" onerror="this.style.display=\'none\'">PINAR PRESS<small>Diario cubano · Pinar del Río</small></a><div class="tools"><button data-t="fs" aria-label="Change text size">A+ / A−</button><button data-t="hc" aria-pressed="'+(hc?'true':'false')+'">High contrast</button>'+(adm()?'<button data-a="new">+ New post</button><button data-a="exp">Export site</button><button data-a="cfg">Settings &amp; Discord</button><button data-a="app">Newspaper editor</button><button data-a="out">Log out</button>':'')+'</div></header>';
   if(br.length)h+='<div class="tk" role="region" aria-label="Breaking news"><b>BREAKING NEWS</b>'+br.map(p=>'<a href="#n'+p.id+'">'+esc(p.title)+'</a>').join('<span>•</span>')+'</div>';
   h+='<nav aria-label="Sections">'+SECS.map(s=>'<a href="'+sp(s)+'" '+(s===sec&&!art&&!ql?'class="on" aria-current="page"':'')+'>'+s+'</a>').join('')+'<input id="q" type="search" placeholder="Search news…" aria-label="Search news" value="'+esc(q)+'"></nav><main id="main" class="w" tabindex="-1">';
